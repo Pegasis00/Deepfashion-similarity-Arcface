@@ -1,3 +1,14 @@
+---
+title: DeepFashion Similarity ArcFace
+emoji: shirt
+colorFrom: blue
+colorTo: pink
+sdk: streamlit
+sdk_version: 1.45.0
+app_file: app.py
+pinned: false
+---
+
 # DeepFashion Similarity ArcFace
 
 A production-style Streamlit app for DeepFashion image retrieval using a ResNet50 ArcFace encoder, precomputed 256-dimensional embeddings, and FAISS cosine-similarity search.
@@ -118,6 +129,10 @@ This lets you keep the large model file out of GitHub while still making deploym
 ## Hugging Face Spaces Deployment
 
 Use a **Streamlit** Space.
+
+Space URL:
+
+- `https://huggingface.co/spaces/Pegasus2708/deepfashion_similarity`
 
 ### Required repo contents
 
