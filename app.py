@@ -155,6 +155,12 @@ def render_metric_card(label: str, value: str) -> None:
     )
 
 
+def render_responsive_image(image: Image.Image, max_width: int) -> None:
+    """Render images with a numeric width to avoid Streamlit width-mode regressions."""
+    display_width = max(1, min(max_width, image.width))
+    st.image(image, width=display_width)
+
+
 def render_header() -> None:
     st.markdown(
         """
@@ -207,7 +213,7 @@ def render_query_panel(query_image: Image.Image, inference_ms: float, search_ms:
 
     with left:
         st.markdown('<div class="section-title">Query Image</div>', unsafe_allow_html=True)
-        st.image(query_image, width="stretch")
+        render_responsive_image(query_image, max_width=520)
 
     with right:
         st.markdown('<div class="section-title">Latency</div>', unsafe_allow_html=True)
@@ -228,7 +234,7 @@ def render_results(results: list[SearchResult], show_scores: bool) -> None:
 
     for idx, result in enumerate(results):
         with columns[idx % num_columns]:
-            st.image(result.image, width="stretch")
+            render_responsive_image(result.image, max_width=260)
 
             score_pct = similarity_to_percentage(result.score)
             caption = f"{score_pct:.2f}% match" if show_scores else result.path.name
