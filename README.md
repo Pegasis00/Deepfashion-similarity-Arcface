@@ -1,6 +1,6 @@
 ---
 title: DeepFashion Similarity ArcFace
-emoji: shirt
+emoji: 👕
 colorFrom: blue
 colorTo: pink
 sdk: streamlit
