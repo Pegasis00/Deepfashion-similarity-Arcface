@@ -127,7 +127,16 @@ def resolve_gallery_path(
 
 
 def search_faiss_index(index, query_embedding: np.ndarray, top_k: int) -> tuple[np.ndarray, np.ndarray, float]:
-    top_k = min(top_k, index.ntotal)
+    # Ensure top_k is an integer (handle string values from deployment environments)
+    top_k = int(top_k)
+    
+    # Validate top_k is positive and doesn't exceed gallery size
+    if top_k <= 0:
+        raise ValueError(f"top_k must be greater than zero, got {top_k}")
+    
+    if top_k > index.ntotal:
+        raise ValueError(f"top_k ({top_k}) cannot exceed index size ({index.ntotal})")
+    
     start = perf_counter()
     scores, indices = index.search(query_embedding, top_k)
     search_ms = (perf_counter() - start) * 1000.0

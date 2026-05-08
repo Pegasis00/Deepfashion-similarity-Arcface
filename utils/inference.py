@@ -130,8 +130,11 @@ def run_retrieval(
     device: torch.device,
     metadata_root: Path | None = None,
 ) -> tuple[list[SearchResult], dict[str, float]]:
+    # Explicitly convert top_k to int (handle string values from deployment)
+    top_k = int(top_k)
+    
     if top_k <= 0:
-        raise ValueError("Top-K must be greater than zero.")
+        raise ValueError(f"Top-K must be greater than zero, got {top_k}")
 
     metadata_root = metadata_root or gallery_root
     query_embedding, inference_ms = generate_embedding(
