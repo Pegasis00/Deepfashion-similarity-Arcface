@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.streamlit/
+
+# Local-only model checkpoint; download from Hugging Face in deployment.
+best_arcface_model.pt
+
+# Temporary browser/download duplicates
+faiss (*.index
+gallery_embs (*.npy
+gallery_paths (*.pkl
