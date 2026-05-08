@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.streamlit/
+
+best_arcface_model.pt
+faiss.index
+gallery_embs.npy
+gallery_paths.pkl
+
+*.index
+*.npy
+*.pkl
